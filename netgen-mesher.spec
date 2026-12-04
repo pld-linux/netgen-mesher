@@ -9,7 +9,7 @@ Summary:	Automatic mesh generation tool
 Summary(pl.UTF-8):	Narzędzie do automatycznego generowania siatek
 Name:		netgen-mesher
 Version:	6.2.2607
-Release:	5
+Release:	6
 License:	LGPL v2
 Group:		Applications/Science
 Source0:	https://github.com/NGSolve/netgen/archive/v%{version}/netgen-%{version}.tar.gz
@@ -38,9 +38,9 @@ Patch7:		%{name}_egg-info-version.patch
 Patch8:		std-namespace.patch
 Patch9:		%{name}-arch.patch
 URL:		https://www.ngsolve.org/
-BuildRequires:	OpenCASCADE-devel
-BuildRequires:	OpenGL-devel
+BuildRequires:	OpenCASCADE-devel >= 8.0
 BuildRequires:	OpenGL-GLU-devel
+BuildRequires:	OpenGL-devel
 BuildRequires:	cmake >= 3.16
 BuildRequires:	desktop-file-utils
 BuildRequires:	ffmpeg-devel
@@ -183,16 +183,16 @@ Pliki programistyczne Netgen z obsługą mpich.
 
 %prep
 %setup -q -n netgen-%{version}
-%patch -P 0 -p1
-%patch -P 1 -p1
-%patch -P 2 -p1
-%patch -P 3 -p1
-%patch -P 4 -p1
-%patch -P 5 -p1
-%patch -P 6 -p1
-%patch -P 7 -p1
-%patch -P 8 -p1
-%patch -P 9 -p1
+%patch -P0 -p1
+%patch -P1 -p1
+%patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
+%patch -P6 -p1
+%patch -P7 -p1
+%patch -P8 -p1
+%patch -P9 -p1
 
 %build
 # NG_INSTALL_SUFFIX also names the python package, whose modules import "netgen"
